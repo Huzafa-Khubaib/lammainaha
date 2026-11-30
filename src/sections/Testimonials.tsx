@@ -2,6 +2,7 @@
 
 import { CountUp } from "@/components/CountUp";
 import { AnimatedHeading, RevealItem, SectionReveal } from "@/components/SectionReveal";
+import { site } from "@/data/site";
 import { useI18n } from "@/lib/i18n";
 
 function MarqueeRow({
@@ -64,23 +65,31 @@ export function Testimonials() {
       {/* SAMPLE – replace before launch */}
       <div className="space-y-4">
         <MarqueeRow items={row1} />
-        <MarqueeRow items={row2} reverse />
+        {row2.length > 0 && <MarqueeRow items={row2} reverse />}
       </div>
 
       <div className="container-site mt-14 grid gap-4 px-4 sm:grid-cols-2 sm:px-6 md:px-8 lg:grid-cols-4 lg:px-12">
         {/* SAMPLE – replace before launch */}
-        {t.testimonials.stats.map((stat) => (
-          <RevealItem key={`stat-${stat.value}-${stat.suffix}`}>
-            <div className="glass rounded-2xl p-6 text-center">
-              <p className="text-3xl font-extrabold">
-                {stat.prefix}
-                <CountUp value={stat.value} />
-                {stat.suffix}
-              </p>
-              <p className="mt-1 text-sm text-muted">{stat.label}</p>
-            </div>
-          </RevealItem>
-        ))}
+        {t.testimonials.stats.map((stat) => {
+          const value = site.stats[stat.key];
+          return (
+            <RevealItem key={`stat-${stat.key}`}>
+              <div className="glass rounded-2xl p-6 text-center">
+                <p className="text-3xl font-extrabold">
+                  {stat.prefix}
+                  <CountUp value={value} />
+                  {stat.suffix}
+                </p>
+                <p className="mt-1 text-sm text-muted">
+                  {stat.label}{" "}
+                  <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-semibold text-accent-2">
+                    {t.testimonials.sampleTag}
+                  </span>
+                </p>
+              </div>
+            </RevealItem>
+          );
+        })}
       </div>
     </SectionReveal>
   );

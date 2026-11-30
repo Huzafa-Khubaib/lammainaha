@@ -1,14 +1,10 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
 import { AnimatedHeading, RevealItem, SectionReveal } from "@/components/SectionReveal";
 import { useI18n } from "@/lib/i18n";
-import { cn } from "@/lib/utils";
 
 export function About() {
   const { t } = useI18n();
-  const [open, setOpen] = useState<string | null>(t.about.terms[0]?.id ?? null);
 
   return (
     <SectionReveal id="about" className="bg-bg-soft/40">
@@ -22,63 +18,31 @@ export function About() {
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
           </div>
+          <div className="mt-8">
+            <p className="mb-3 text-sm font-semibold text-text">{t.about.legalLinksTitle}</p>
+            <div className="flex flex-wrap gap-3">
+              {t.about.legalLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="rounded-full glass px-4 py-2 text-sm text-muted hover:text-text"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
         </RevealItem>
 
         <RevealItem>
-          <div id="terms">
-          <h3 className="mb-4 text-2xl font-bold">{t.about.termsTitle}</h3>
-          <nav className="mb-4 flex flex-wrap gap-2" aria-label="Terms sections">
-            {t.about.terms.map((term) => (
-              <a
-                key={term.id}
-                href={`#${term.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  setOpen(term.id);
-                  document.getElementById(term.id)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-                }}
-                className={cn(
-                  "rounded-full px-3 py-1.5 text-xs font-semibold",
-                  open === term.id ? "bg-grad-brand text-on-brand" : "glass text-muted"
-                )}
-              >
-                {term.title}
-              </a>
+          <ul className="space-y-4">
+            {t.about.principles.map((principle) => (
+              <li key={principle.title} className="glass rounded-2xl p-5 sm:p-6">
+                <h3 className="font-bold text-text">{principle.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{principle.description}</p>
+              </li>
             ))}
-          </nav>
-          <div className="space-y-3">
-            {t.about.terms.map((term) => {
-              const isOpen = open === term.id;
-              return (
-                <div key={term.id} id={term.id} className="glass overflow-hidden rounded-2xl">
-                  <button
-                    type="button"
-                    className="w-full px-5 py-4 text-start font-semibold"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpen(isOpen ? null : term.id)}
-                  >
-                    {term.title}
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="overflow-hidden"
-                      >
-                        <p className="border-t border-border px-5 py-4 text-sm leading-relaxed text-muted">
-                          {term.body}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-          </div>
+          </ul>
         </RevealItem>
       </div>
     </SectionReveal>

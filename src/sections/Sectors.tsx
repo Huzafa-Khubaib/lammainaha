@@ -1,12 +1,15 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { IconByName } from "@/components/IconMap";
 import { AnimatedHeading, RevealItem, SectionReveal } from "@/components/SectionReveal";
 import { useI18n } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 export function Sectors() {
   const { t } = useI18n();
+  const [active, setActive] = useState(0);
 
   return (
     <SectionReveal id="sectors">
@@ -17,24 +20,46 @@ export function Sectors() {
           </AnimatedHeading>
           <p className="mt-4 text-sm text-muted sm:text-base">{t.sectors.subtitle}</p>
         </RevealItem>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+
+        <div className="mb-6 flex flex-wrap justify-center gap-2">
           {t.sectors.items.map((item, i) => (
-            <RevealItem key={`sector-${i}`}>
-              <motion.button
-                type="button"
-                whileHover={{ y: -6, scale: 1.03 }}
-                whileTap={{ scale: 0.98 }}
-                className="glass group flex w-full flex-col items-center gap-2 rounded-xl p-4 text-center shadow-card sm:gap-3 sm:rounded-2xl sm:p-6"
-                style={{ transitionDelay: `${i * 40}ms` }}
-              >
-                <span className="rounded-2xl bg-primary/15 p-3 text-primary-2 transition group-hover:bg-grad-brand group-hover:text-on-brand">
-                  <IconByName name={item.icon} className="h-7 w-7" />
-                </span>
-                <span className="text-sm font-semibold">{item.name}</span>
-              </motion.button>
-            </RevealItem>
+            <button
+              key={`tab-${i}`}
+              type="button"
+              onClick={() => setActive(i)}
+              className={cn(
+                "inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold transition sm:text-sm",
+                active === i
+                  ? "bg-grad-brand text-on-brand shadow-glow"
+                  : "glass text-muted hover:text-text"
+              )}
+            >
+              <IconByName name={item.icon} className="h-4 w-4" />
+              {item.name}
+            </button>
           ))}
         </div>
+
+        <RevealItem>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.25 }}
+              className="glass mx-auto max-w-2xl rounded-2xl p-6 text-center sm:p-8"
+            >
+              <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/15 text-primary-2">
+                <IconByName name={t.sectors.items[active].icon} className="h-7 w-7" />
+              </span>
+              <h3 className="text-lg font-bold sm:text-xl">{t.sectors.items[active].name}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+                {t.sectors.items[active].example}
+              </p>
+            </motion.div>
+          </AnimatePresence>
+        </RevealItem>
       </div>
     </SectionReveal>
   );

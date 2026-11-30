@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { MagneticButton } from "@/components/MagneticButton";
 import { AnimatedHeading, RevealItem, SectionReveal } from "@/components/SectionReveal";
-import { site } from "@/data/site";
+import { convertFromSar, site, type Currency } from "@/data/site";
 import { useI18n } from "@/lib/i18n";
 import { cn, formatMoney } from "@/lib/utils";
 
@@ -20,6 +20,10 @@ export function Pricing() {
     if (!p) return null;
     return yearly ? p.yearly : p.monthly;
   };
+
+  const otherCurrencies = site.pricing.currencies.filter(
+    (c) => c !== site.pricing.currencyDefault
+  ) as Currency[];
 
   return (
     <SectionReveal id="pricing" className="bg-bg-soft/30">
@@ -53,7 +57,6 @@ export function Pricing() {
               )}
             >
               {t.pricing.yearly}
-              <span className="ms-2 text-[10px] text-accent-2">{t.pricing.save}</span>
             </button>
           </div>
         </RevealItem>
@@ -93,12 +96,22 @@ export function Pricing() {
                         {price == null ? (
                           <p className="text-3xl font-extrabold">{t.pricing.custom}</p>
                         ) : (
-                          <p className="text-3xl font-extrabold">
-                            {formatMoney(price, site.pricing.currencyDefault, locale)}
-                            <span className="text-base font-medium text-muted">
-                              {t.pricing.perMonth}
-                            </span>
-                          </p>
+                          <>
+                            <p className="text-3xl font-extrabold">
+                              {formatMoney(price, site.pricing.currencyDefault, locale)}
+                              <span className="text-base font-medium text-muted">
+                                {t.pricing.perMonth}
+                              </span>
+                            </p>
+                            <p className="mt-2 text-xs text-muted">
+                              {otherCurrencies
+                                .map(
+                                  (c) =>
+                                    `${formatMoney(convertFromSar(price, c), c, locale)}`
+                                )
+                                .join(" · ")}
+                            </p>
+                          </>
                         )}
                       </motion.div>
                     </AnimatePresence>
@@ -124,6 +137,7 @@ export function Pricing() {
             );
           })}
         </div>
+        <p className="mt-8 text-center text-xs text-muted">{t.pricing.priceNote}</p>
       </div>
     </SectionReveal>
   );

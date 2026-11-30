@@ -7,22 +7,32 @@ export interface NavLink {
 
 export interface Content {
   brand: string;
+  tagline: string;
   nav: {
     links: NavLink[];
     login: string;
     cta: string;
+    secondaryCta: string;
     openMenu: string;
     closeMenu: string;
+    switchToEn: string;
+    switchToAr: string;
+    langEn: string;
+    langAr: string;
   };
   hero: {
+    badge: string;
     headline: string;
     subheadline: string;
     cta: string;
+    secondaryCta: string;
+    underInput: string;
     formTitle: string;
     form: {
       fullName: string;
       email: string;
       phone: string;
+      phonePlaceholder: string;
       website: string;
       consent: string;
       submit: string;
@@ -37,6 +47,8 @@ export interface Content {
       messageIn: string;
       messageOut: string;
       notification: string;
+      badgeCount: string;
+      channelLabel: string;
     };
   };
   offers: {
@@ -49,7 +61,7 @@ export interface Content {
     title: string;
     subtitle: string;
     cta: string;
-    bullets: string[];
+    steps: { title: string; description: string }[];
     pipeline: [string, string, string];
   };
   whyUs: {
@@ -60,12 +72,14 @@ export interface Content {
   sectors: {
     title: string;
     subtitle: string;
-    items: { name: string; icon: string }[];
+    items: { name: string; example: string; icon: string }[];
   };
   goodbye: {
     title: string;
-    subtitle: string;
-    points: string[];
+    beforeLabel: string;
+    afterLabel: string;
+    before: string[];
+    after: string[];
     cta: string;
     cancelNote: string;
   };
@@ -97,7 +111,6 @@ export interface Content {
       hoursSaved: string;
       toolsSavings: string;
       extraRevenue: string;
-      extraCustomers: string;
       monthlyReturn: string;
       yearlyRoi: string;
     };
@@ -106,7 +119,8 @@ export interface Content {
   security: {
     title: string;
     subtitle: string;
-    cards: { title: string; description: string }[];
+    badges: string[];
+    disclaimer: string;
   };
   pricing: {
     title: string;
@@ -119,6 +133,7 @@ export interface Content {
     custom: string;
     cta: string;
     contact: string;
+    priceNote: string;
     plans: {
       id: string;
       name: string;
@@ -132,8 +147,9 @@ export interface Content {
     title: string;
     subtitle: string;
     sampleNote: string;
+    sampleTag: string;
     items: { quote: string; name: string; role: string; company: string }[];
-    stats: { value: number; suffix: string; label: string; prefix?: string }[];
+    stats: { key: "companies" | "messages" | "satisfaction" | "salesGrowth"; label: string; suffix: string; prefix?: string }[];
   };
   partners: {
     title: string;
@@ -142,13 +158,16 @@ export interface Content {
   faq: {
     title: string;
     subtitle: string;
-    items: { q: string; a: string }[];
+    allCategories: string;
+    categories: string[];
+    items: { q: string; a: string; category: string }[];
   };
   about: {
     title: string;
     body: string[];
-    termsTitle: string;
-    terms: { id: string; title: string; body: string }[];
+    principles: { title: string; description: string }[];
+    legalLinksTitle: string;
+    legalLinks: { label: string; href: string }[];
   };
   finalCta: {
     title: string;
@@ -160,8 +179,20 @@ export interface Content {
     product: string;
     company: string;
     legal: string;
-    links: { label: string; href: string }[];
+    productLinks: { label: string; href: string }[];
+    companyLinks: { label: string; href: string }[];
+    legalLinks: { label: string; href: string }[];
     copyright: string;
+    social: { twitter: string; linkedin: string; instagram: string };
+  };
+  legal: {
+    draftBanner: string;
+    termsTitle: string;
+    privacyTitle: string;
+    backHome: string;
+    contactLabel: string;
+    terms: { id: string; title: string; body: string }[];
+    privacy: { id: string; title: string; body: string }[];
   };
   common: {
     scrollTop: string;

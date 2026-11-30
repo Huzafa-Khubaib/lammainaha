@@ -57,10 +57,10 @@ export function Navbar() {
             type="button"
             onClick={toggleLocale}
             className="rounded-lg border border-border px-3 py-2 text-xs font-semibold tracking-wide text-muted hover:text-text"
-            aria-label={locale === "ar" ? "Switch to English" : "التبديل إلى العربية"}
-            title={locale === "ar" ? "English" : "العربية"}
+            aria-label={locale === "ar" ? t.nav.switchToEn : t.nav.switchToAr}
+            title={locale === "ar" ? t.nav.langEn : t.nav.langAr}
           >
-            {locale === "ar" ? "English" : "العربية"}
+            {locale === "ar" ? t.nav.langEn : t.nav.langAr}
           </button>
           <MagneticButton href={site.loginUrl} variant="ghost" className="!px-3 !py-2">
             {t.nav.login}
@@ -109,7 +109,7 @@ export function Navbar() {
                   onClick={toggleLocale}
                   className="rounded-xl border border-border px-4 py-3 text-sm font-semibold"
                 >
-                  {locale === "ar" ? "English" : "العربية"}
+                  {locale === "ar" ? t.nav.langEn : t.nav.langAr}
                 </button>
                 <a
                   href={site.loginUrl}

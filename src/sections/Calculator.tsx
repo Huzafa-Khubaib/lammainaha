@@ -23,7 +23,7 @@ export function Calculator() {
     const extraRevenue = extraCustomers * dealValue * 0.35;
     const monthlyReturn = toolsSavings + extraRevenue * 0.15 + hoursSaved * 25;
     const yearlyRoi = monthlyReturn * 12;
-    return { hoursSaved, toolsSavings, extraRevenue, extraCustomers, monthlyReturn, yearlyRoi };
+    return { hoursSaved, toolsSavings, extraRevenue, monthlyReturn, yearlyRoi };
   }, [employees, leads, dealValue, toolsCost]);
 
   const money = (n: number) => formatMoney(n, currency, locale);
@@ -126,7 +126,6 @@ export function Calculator() {
                 ["hoursSaved", results.hoursSaved, false],
                 ["toolsSavings", results.toolsSavings, true],
                 ["extraRevenue", results.extraRevenue, true],
-                ["extraCustomers", results.extraCustomers, false],
                 ["monthlyReturn", results.monthlyReturn, true],
                 ["yearlyRoi", results.yearlyRoi, true],
               ] as const

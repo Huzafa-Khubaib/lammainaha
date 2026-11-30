@@ -54,14 +54,14 @@ function ChatMockup() {
       >
         <div className="mb-3 flex items-center gap-3 border-b border-border pb-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#25D366]/20 text-sm font-bold text-[#25D366]">
-            WA
+            {m.channelLabel}
           </div>
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold">{m.inboxTitle}</p>
             <p className="truncate text-xs text-muted">{m.inboxStatus}</p>
           </div>
           <span className="ms-auto rounded-full bg-accent/20 px-2 py-0.5 text-[10px] font-semibold text-accent-2">
-            +3
+            {m.badgeCount}
           </span>
         </div>
 
@@ -164,6 +164,13 @@ export function Hero() {
 
       <div className="container-site section-pad !pt-4 grid items-center gap-8 sm:!pt-8 sm:gap-12 lg:grid-cols-2 lg:!pt-12">
         <div className="min-w-0">
+          <motion.span
+            className="mb-4 inline-flex rounded-full border border-primary-2/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary-2"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
+            {t.hero.badge}
+          </motion.span>
           <SplitHeadline text={t.hero.headline} locale={locale} />
           <motion.p
             key={`sub-${locale}`}
@@ -175,13 +182,16 @@ export function Hero() {
             {t.hero.subheadline}
           </motion.p>
           <motion.div
-            className="mt-8"
+            className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.65 }}
           >
             <MagneticButton href="#book" shimmer>
               {t.hero.cta}
+            </MagneticButton>
+            <MagneticButton href="#product" variant="secondary">
+              {t.hero.secondaryCta}
             </MagneticButton>
           </motion.div>
 
@@ -230,6 +240,7 @@ export function Hero() {
                 {...register("phone")}
                 type="tel"
                 className="input-field"
+                placeholder={t.hero.form.phonePlaceholder}
                 autoComplete="tel"
                 dir="ltr"
               />
@@ -263,6 +274,7 @@ export function Hero() {
             >
               {status === "loading" ? t.hero.form.submitting : t.hero.form.submit}
             </MagneticButton>
+            <p className="text-center text-xs text-muted">{t.hero.underInput}</p>
 
             {status === "success" && (
               <p className="text-sm text-primary-2" role="status">

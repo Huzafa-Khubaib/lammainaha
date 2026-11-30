@@ -1,6 +1,5 @@
 "use client";
 
-import { Check } from "lucide-react";
 import { motion } from "framer-motion";
 import { MagneticButton } from "@/components/MagneticButton";
 import { AnimatedHeading, RevealItem, SectionReveal } from "@/components/SectionReveal";
@@ -17,18 +16,21 @@ export function Product() {
             {t.product.title}
           </AnimatedHeading>
           <p className="mt-4 text-sm text-muted sm:text-base">{t.product.subtitle}</p>
-          <ul className="mt-6 space-y-3">
-            {t.product.bullets.map((b) => (
-              <li key={b} className="flex items-start gap-3 text-sm">
-                <span className="mt-0.5 shrink-0 rounded-full bg-primary/20 p-1 text-primary-2">
-                  <Check className="h-3.5 w-3.5" />
+          <ol className="mt-6 space-y-4">
+            {t.product.steps.map((step, i) => (
+              <li key={step.title} className="flex items-start gap-3 text-sm">
+                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/20 text-xs font-bold text-primary-2">
+                  {i + 1}
                 </span>
-                <span className="min-w-0">{b}</span>
+                <span className="min-w-0">
+                  <span className="block font-semibold text-text">{step.title}</span>
+                  <span className="mt-0.5 block text-muted">{step.description}</span>
+                </span>
               </li>
             ))}
-          </ul>
+          </ol>
           <div className="mt-8">
-            <MagneticButton href="#pricing" shimmer className="w-full sm:w-auto">
+            <MagneticButton href="#features" shimmer className="w-full sm:w-auto">
               {t.product.cta}
             </MagneticButton>
           </div>

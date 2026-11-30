@@ -74,12 +74,14 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: site.name,
+  alternateName: site.nameAr,
   url: site.url,
   email: site.email,
   telephone: site.phone,
   logo: `${site.url}/logo.svg`,
   sameAs: [site.social.twitter, site.social.linkedin, site.social.instagram],
   description: site.seo.description.en,
+  slogan: site.tagline.en,
 };
 
 export default function RootLayout({
