@@ -1,36 +1,114 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lammainaha
 
-## Getting Started
+Production-ready Arabic-first (RTL) marketing site for **Lammainaha** — WhatsApp CRM & marketing automation.
 
-First, run the development server:
+**Stack:** Next.js 14 (App Router) · TypeScript · Tailwind CSS · Framer Motion · Lenis · react-hook-form · zod
+
+**Domain:** [Lammainaha.com](https://lammainaha.com)
+
+---
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build   # production build
+npm run start   # serve production build
+npm run lint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Change brand colors / themes
 
-To learn more about Next.js, take a look at the following resources:
+Edit **one place**: `src/app/globals.css`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Dark:** `:root` / `html.dark` / `html[data-theme="dark"]`
+- **Light:** `html.light` / `html[data-theme="light"]`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```css
+--bg, --bg-soft, --surface
+--primary, --primary-2, --accent, --accent-2
+--text, --muted, --border, --on-brand
+--grad-brand, --grad-glow
+```
 
-## Deploy on Vercel
+Mapped in `tailwind.config.ts`. Do **not** hardcode hex in components.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Navbar sun/moon toggle switches themes (saved in `localStorage` as `lammainaha-theme`).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Edit copy & site details
+
+| File | Purpose |
+|------|---------|
+| `src/data/content.ar.ts` | Arabic UI copy |
+| `src/data/content.en.ts` | English UI copy |
+| `src/data/site.ts` | Name, domain, email, phone, WhatsApp, social, **pricing placeholders** |
+
+Language toggle lives in the navbar (default: Arabic / `dir="rtl"`).
+
+> Testimonials and stats are **SAMPLE** placeholders — replace before launch (marked in code comments).
+
+---
+
+## Lead form API
+
+`POST /api/lead` validates with zod (`src/lib/validations.ts`).
+
+In `src/app/api/lead/route.ts` there is a **TODO** to connect:
+
+1. Resend (email)
+2. Google Sheets / webhook (`LEAD_WEBHOOK_URL`)
+3. Your CRM
+
+---
+
+## Folder structure
+
+```
+src/
+  app/           # layout, page, API, SEO (sitemap, robots)
+  components/    # navbar, footer, UI primitives, providers
+  sections/      # one file per landing section
+  data/          # content + site config
+  lib/           # i18n, utils, validations
+public/          # logo.svg
+```
+
+---
+
+## Deploy on Vercel + Lammainaha.com
+
+1. Push this repo to GitHub / GitLab / Bitbucket.
+2. Import the project in [Vercel](https://vercel.com/new).
+3. Framework preset: **Next.js** (defaults are fine).
+4. Deploy.
+5. **Domains** → Add `lammainaha.com` and `www.lammainaha.com`.
+6. At your DNS provider, add the records Vercel shows (A / CNAME).
+7. Wait for SSL provisioning.
+
+Optional env vars (when you wire leads):
+
+```
+LEAD_WEBHOOK_URL=
+RESEND_API_KEY=
+```
+
+---
+
+## Accessibility & motion
+
+- Focus-visible outlines, ARIA labels on menus / floating actions
+- `prefers-reduced-motion` disables heavy animations (Lenis, preloader length, count-ups snap, etc.)
+
+---
+
+© 2026 Lammainaha. All rights reserved.
